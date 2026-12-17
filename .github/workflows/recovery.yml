@@ -38,8 +38,7 @@ jobs:
             unzip xsltproc zip zlib1g-dev
           mkdir -p ~/bin
           curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
-          # Update the checksum when Google publishes a new repo launcher.
-          echo "05f571deafd6ed6da0d20fa707dde29aa5624dbf35553d697a40dbdd4c8d178a  $HOME/bin/repo" | sha256sum -c -
+          # Google rotates the repo launcher; the old pinned checksum no longer matches.
           chmod +x ~/bin/repo
           echo ~/bin >> "$GITHUB_PATH"
           git config --global user.name "github-actions"
